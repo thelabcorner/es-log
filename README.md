@@ -1,6 +1,11 @@
 <div align="center">
 
-# ESLOG: Bounded structured logging with text and JSONL sinks for Adobe ExtendScript (ES3)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
+  <img src="assets/readme-hero/hero.svg" alt="ESLOG. Structured events. Bounded sinks. A continuous sequence of structured records resolves into a layered log archive." width="100%">
+</picture>
+
+Bounded structured logging with text and JSONL sinks for Adobe ExtendScript (ES3)
 
 ## ExtendScript Structured Logging = E.S.LOG
 

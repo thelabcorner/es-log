@@ -1,0 +1,91 @@
+{
+  "repo": "es-log",
+  "title": "ESLOG",
+  "subtitle": "Structured events. Bounded sinks.",
+  "description": "A continuous sequence of structured records resolves into a layered log archive.",
+  "versions": {
+    "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
+    "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
+  },
+  "viewBox": [
+    0,
+    0,
+    1200,
+    400
+  ],
+  "duration": 8000,
+  "fps": 12,
+  "svgSha256": "2081b7b11e826606da2827136e158d6077268167085c3c1e5368a2911d2a2f3a",
+  "stillSha256": "e8513474ece0e831592d653fbe036f539b156caefa94320e945108edbccbada7",
+  "sieveReport": {
+    "strategy": "hybrid",
+    "objective": "playback",
+    "width": 216,
+    "height": 156,
+    "columns": 216,
+    "rows": 156,
+    "cells": 33696,
+    "intervals": 96,
+    "sampleCount": 3268512,
+    "durationMs": 8000,
+    "fps": 12,
+    "bytes": 2381355,
+    "staticCells": 24478,
+    "dynamicCells": 9218,
+    "changedCells": 124748,
+    "loopSeamCells": 0,
+    "cohorts": 6310,
+    "tracks": 293,
+    "paths": 294,
+    "geometryCopies": 85873,
+    "selectionScore": 3581483,
+    "candidateBytes": {
+      "cohorts": 2785661,
+      "intervals": 1889653,
+      "dyadic": 3410770,
+      "hybrid": 2381355
+    },
+    "candidateMetrics": {
+      "cohorts": {
+        "bytes": 2785661,
+        "tracks": 6310,
+        "paths": 6311,
+        "geometryCopies": 9218,
+        "score": 28631421
+      },
+      "intervals": {
+        "bytes": 1889653,
+        "tracks": 718,
+        "paths": 719,
+        "geometryCopies": 63940,
+        "score": 4830581,
+        "peakVisibleTracks": 112
+      },
+      "dyadic": {
+        "bytes": 3410770,
+        "tracks": 189,
+        "paths": 190,
+        "geometryCopies": 125076,
+        "score": 4184914,
+        "peakVisibleTracks": 7
+      },
+      "hybrid": {
+        "bytes": 2381355,
+        "tracks": 293,
+        "paths": 294,
+        "geometryCopies": 85873,
+        "score": 3581483,
+        "peakVisibleTracks": 14
+      }
+    },
+    "skippedCandidates": [
+      "frames"
+    ],
+    "skipReasons": {
+      "frames": "byte lower bound"
+    },
+    "frameError": "zero at sampled grid states",
+    "continuousError": "not certified"
+  },
+  "phasorReport": null
+}
