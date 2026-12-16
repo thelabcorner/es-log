@@ -2,7 +2,7 @@
   "repo": "es-log",
   "title": "ESLOG",
   "subtitle": "Structured events. Bounded sinks.",
-  "description": "A continuous sequence of structured records resolves into a layered log archive.",
+  "description": "A selected object moves, rotates, scales and changes appearance. Each completed operation appends a structured event; the bounded viewer evicts the oldest event after the fourth entry.",
   "versions": {
     "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
     "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
@@ -13,69 +13,69 @@
     1200,
     400
   ],
-  "duration": 8000,
-  "fps": 12,
-  "svgSha256": "2081b7b11e826606da2827136e158d6077268167085c3c1e5368a2911d2a2f3a",
-  "stillSha256": "e8513474ece0e831592d653fbe036f539b156caefa94320e945108edbccbada7",
+  "duration": 10000,
+  "fps": 16,
+  "svgSha256": "e7bab874b5b4302ecbc708537b341dd4d66f4bfde328e6912385d22703ae63c4",
+  "stillSha256": "13682a0249f97842846bf7c147e7f06163e4aa8dfbe65d64501d98240bc3e339",
   "sieveReport": {
     "strategy": "hybrid",
     "objective": "playback",
-    "width": 216,
-    "height": 156,
-    "columns": 216,
-    "rows": 156,
-    "cells": 33696,
-    "intervals": 96,
-    "sampleCount": 3268512,
-    "durationMs": 8000,
-    "fps": 12,
-    "bytes": 2381355,
-    "staticCells": 24478,
-    "dynamicCells": 9218,
-    "changedCells": 124748,
+    "width": 320,
+    "height": 224,
+    "columns": 320,
+    "rows": 224,
+    "cells": 71680,
+    "intervals": 160,
+    "sampleCount": 11540480,
+    "durationMs": 10000,
+    "fps": 16,
+    "bytes": 1405675,
+    "staticCells": 58443,
+    "dynamicCells": 13237,
+    "changedCells": 41440,
     "loopSeamCells": 0,
-    "cohorts": 6310,
-    "tracks": 293,
-    "paths": 294,
-    "geometryCopies": 85873,
-    "selectionScore": 3581483,
+    "cohorts": 3760,
+    "tracks": 262,
+    "paths": 262,
+    "geometryCopies": 49216,
+    "selectionScore": 2478827,
     "candidateBytes": {
-      "cohorts": 2785661,
-      "intervals": 1889653,
-      "dyadic": 3410770,
-      "hybrid": 2381355
+      "cohorts": 1315393,
+      "intervals": 982640,
+      "dyadic": 1835440,
+      "hybrid": 1405675
     },
     "candidateMetrics": {
       "cohorts": {
-        "bytes": 2785661,
-        "tracks": 6310,
-        "paths": 6311,
-        "geometryCopies": 9218,
-        "score": 28631421
+        "bytes": 1315393,
+        "tracks": 3760,
+        "paths": 3760,
+        "geometryCopies": 13237,
+        "score": 16716353
       },
       "intervals": {
-        "bytes": 1889653,
-        "tracks": 718,
-        "paths": 719,
-        "geometryCopies": 63940,
-        "score": 4830581,
-        "peakVisibleTracks": 112
+        "bytes": 982640,
+        "tracks": 1622,
+        "paths": 1622,
+        "geometryCopies": 22707,
+        "score": 7626352,
+        "peakVisibleTracks": 890
       },
       "dyadic": {
-        "bytes": 3410770,
-        "tracks": 189,
-        "paths": 190,
-        "geometryCopies": 125076,
-        "score": 4184914,
+        "bytes": 1835440,
+        "tracks": 209,
+        "paths": 209,
+        "geometryCopies": 65380,
+        "score": 2691504,
         "peakVisibleTracks": 7
       },
       "hybrid": {
-        "bytes": 2381355,
-        "tracks": 293,
-        "paths": 294,
-        "geometryCopies": 85873,
-        "score": 3581483,
-        "peakVisibleTracks": 14
+        "bytes": 1405675,
+        "tracks": 262,
+        "paths": 262,
+        "geometryCopies": 49216,
+        "score": 2478827,
+        "peakVisibleTracks": 30
       }
     },
     "skippedCandidates": [
@@ -87,5 +87,107 @@
     "frameError": "zero at sampled grid states",
     "continuousError": "not certified"
   },
-  "phasorReport": null
+  "phasorReport": {
+    "status": "exact",
+    "guarantee": "structural-under-preconditions-not-browser-certified",
+    "effects": [
+      {
+        "target": "story-motion-1",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "width",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-4",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      }
+    ],
+    "bytes": 2515
+  },
+  "design": {
+    "revision": 4,
+    "language": "NCM Illustrator-inspired semantic workflow",
+    "conceptualNotProtocolTrace": true,
+    "semanticDescription": "A selected object moves, rotates, scales and changes appearance. Each completed operation appends a structured event; the bounded viewer evicts the oldest event after the fourth entry.",
+    "artboard": [
+      320,
+      224
+    ],
+    "visibleText": "title and subtitle only",
+    "timeline": {
+      "in": [
+        0.07,
+        0.19
+      ],
+      "out": [
+        0.79,
+        0.85
+      ],
+      "event": [
+        0.09,
+        0.79
+      ],
+      "result": [
+        0.8,
+        0.88
+      ]
+    },
+    "proof": {
+      "events": [
+        "move",
+        "rotate",
+        "scale",
+        "fill"
+      ],
+      "capacity": 3
+    },
+    "stillPhase": 0.8375,
+    "cellPitch": 1
+  }
 }
