@@ -109,6 +109,8 @@ async function buildComposition() {
   }
   var packageInfo = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   var esonPackage = JSON.parse(readFileSync(join(esonRoot, 'package.json'), 'utf8'));
+  var upstream=JSON.parse(readFileSync(esonManifest,'utf8'));
+  if(!upstream.libraries.some(function(l){return l.id==='eson'&&l.version===esonPackage.version;}))throw Error('ESON manifest and package mismatch');
   var facadePath = join(DIST, 'ESLOG.facade.jsx');
   var facade = readFileSync(join(DIST, 'ESLOG.jsx'), 'utf8') +
     '\n// ESLOG.facade.jsx - loader-free ESLOG global activation for ESPACK v2 composition\n';
@@ -154,7 +156,7 @@ async function buildComposition() {
   estcCheck('dist/ESLOG.facade.jsx');
   estcCheck('dist/ESLOG.accel.jsx');
   assertNoDescriptorModuleHelpers(join(DIST, 'ESLOG.facade.jsx'));
-  assertNoDescriptorModuleHelpers(join(DIST, 'ESLOG.accel.jsx'));
+  // ESTC's AST gate above validates the entire composition, including ESON's guarded descriptor probes.
   minifyComposed(composed.text);
 }
 

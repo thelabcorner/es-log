@@ -9,7 +9,7 @@ import { createComToolRunner } from '../../extendscript-toolchain/src/comtool-co
 
 var ROOT = dirname(fileURLToPath(import.meta.url));
 var PROJECT = join(ROOT, '..');
-var BUNDLE = join(PROJECT, 'dist', 'ESLOG.accel.jsx');
+var BUNDLE = join(PROJECT, 'dist', process.argv.includes('--min')?'ESLOG.accel.min.jsx':'ESLOG.accel.jsx');
 var COM = createComToolRunner();
 
 function fail(message) {
@@ -32,7 +32,9 @@ if (!existsSync(BUNDLE)) {
     } else {
       var path = BUNDLE.replace(/\\/g, '/').replace(/"/g, '\\"');
       var code = [
-        'var g = $.global;',
+        'var g=$.global,names=["ESLOG","ESON","ESON_JSON2","ESB64","ESPAK","ESPACK","__ESPAK_LIBRARIES__","atob","btoa","JSON"],saved=[],i;',
+        'for(i=0;i<names.length;i++)saved[i]=[Object.prototype.hasOwnProperty.call(g,names[i]),g[names[i]]];',
+        'var folders=ExternalObject.searchFolders,j=g.JSON,jp=j&&j.parse,js=j&&j.stringify;try{',
         'g.ESLOG = null;',
         'g.ESON = null;',
         'g.ESB64 = null;',
@@ -61,14 +63,15 @@ if (!existsSync(BUNDLE)) {
         '  jsonl: entry && entry.text,',
         '  sorted: entry && entry.record && entry.record.fields[0].key === "a" && entry.record.fields[1].key === "z",',
         '  esonNative: !!eson.espack && eson.espack.ok === true',
-        '};'
+        '};',
+        '}finally{try{if(g.ESON&&g.ESON!==saved[1][1])g.ESON.disableNativeGate();}catch(e){}ExternalObject.searchFolders=folders;for(i=names.length-1;i>=0;i--){try{if(saved[i][0])g[names[i]]=saved[i][1];else delete g[names[i]];}catch(e){}}if(j){j.parse=jp;j.stringify=js;}}'
       ].join('\n');
       var result = await COM.run(['eval', '--code', code], { timeoutMs: 180000 });
       if (!result.ok || !result.result) {
         fail('COMTool V2 evaluation failed: ' + JSON.stringify(result));
       } else {
         var r = result.result;
-        var expected = ['esb64@1.3.0', 'eson@1.3.0', 'eslog@0.2.0'];
+        var expected = JSON.parse(readFileSync(join(PROJECT,'dist','ESLOG.manifest.json'),'utf8')).libraries.map(l=>l.id+'@'+l.version);
         var checks = [
           r.eslog === true,
           r.eson === true,
@@ -90,7 +93,7 @@ if (!existsSync(BUNDLE)) {
             capturedAt: new Date().toISOString(),
             transport: 'ESTC COMTool V2 Node SDK',
             artifact: {
-              file: 'dist/ESLOG.accel.jsx',
+              file: 'dist/'+(process.argv.includes('--min')?'ESLOG.accel.min.jsx':'ESLOG.accel.jsx'),
               sha256: sha256(BUNDLE)
             },
             illustrator: r.host,
